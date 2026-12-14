@@ -1,0 +1,50 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN"
+    "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta name=viewport content="width=device-width">
+<meta name=color-scheme content="light dark">
+
+<style>
+td:nth-of-type(1) {text-align: right; font-variant-numeric: tabular-nums}
+td:nth-of-type(2) {text-align: center}
+</style>
+
+</head>
+<body>
+
+<textarea></textarea>
+<p></p>
+<table><tbody></tbody></table>
+
+<script type=module>
+document.querySelector('textarea').addEventListener('input', update);
+update();
+function update() {
+    var len = Array.from(document.querySelector('textarea').value).length;
+    document.querySelector('p').textContent = 'Code points: ' + len;
+    
+    document.querySelector('tbody').textContent = '';
+    for (var c of document.querySelector('textarea').value) {
+        var row = document.querySelector('tbody').insertRow();
+        
+        var n = c.codePointAt().toString(16).toUpperCase();
+        if (n.length < 4 && n.length % 1) {
+            n = '0' + n;
+        }
+        if (n.length <= 2) {
+            n = '0x' + n;
+        } else {
+            n = 'U+' + n;
+        }
+        row.insertCell().textContent = n;
+        
+        var cell = document.createElement('bdi');
+        cell.textContent = c;
+        row.insertCell().append(cell);
+    }
+}
+</script>
+
+</body>
+</html>
